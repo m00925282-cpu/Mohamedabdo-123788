@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>💖 My YouTube</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #111;
+    color: white;
+    text-align: center;
+}
+
+/* هيدر */
+header {
+    background: #ff4d6d;
+    padding: 15px;
+    font-size: 20px;
+}
+
+/* فيديو كبير */
+#mainVideo {
+    width: 95%;
+    max-width: 600px;
+    margin-top: 15px;
+    border-radius: 15px;
+}
+
+/* قائمة الفيديوهات */
+.list {
+    margin-top: 20px;
+}
+
+.btn {
+    display: block;
+    width: 80%;
+    margin: 10px auto;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #222;
+    color: white;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #ff4d6d;
+}
+
+/* باسورد */
+.login {
+    margin-top: 20px;
+}
+
+input, button {
+    padding: 10px;
+    margin: 8px;
+    border-radius: 10px;
+    border: none;
+}
+
+button {
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+}
+
+/* صورة */
+img {
+    width: 120px;
+    border-radius: 50%;
+    margin-top: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>💖 My Love YouTube</header>
+
+<!-- صورة -->
+<img src="photo.jpg">
+
+<!-- باسورد -->
+<div class="login">
+    <input type="password" id="pass" placeholder="password">
+    <button onclick="check()">دخول</button>
+    <p id="msg"></p>
+</div>
+
+<!-- الفيديو الكبير -->
+<video id="mainVideo" controls>
+    <source src="video1.mp4" type="video/mp4">
+</video>
+
+<!-- قائمة الفيديوهات -->
+<div class="list">
+    <button class="btn" onclick="playVideo('video1.mp4')">🎬 فيديو 1</button>
+    <button class="btn" onclick="playVideo('video2.mp4')">🎬 فيديو 2</button>
+    <button class="btn" onclick="playVideo('video3.mp4')">🎬 فيديو 3</button>
+    <button class="btn" onclick="playVideo('video4.mp4')">🎬 فيديو 4</button>
+</div>
+
+<!-- صوت -->
+<audio id="music" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+let video = document.getElementById("mainVideo");
+let music = document.getElementById("music");
+
+/* باسورد */
+function check(){
+    let p = document.getElementById("pass").value;
+
+    if(p === "1234"){
+        document.getElementById("msg").innerText = "❤️ تم الدخول";
+    } else {
+        document.getElementById("msg").innerText = "❌ غلط";
+    }
+}
+
+/* تشغيل فيديو */
+function playVideo(src){
+    video.src = src;
+    video.play();
+}
+
+/* تشغيل صوت */
+music.play().catch(()=>{});
+
+</script>
+
+</body>
+</html>
